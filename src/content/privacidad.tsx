@@ -18,7 +18,7 @@ const es: LegalContent = {
   },
   hero: {
     title: "Política de Privacidad",
-    meta: "Última actualización: 4 de julio de 2026",
+    meta: "Última actualización: 4 de diciembre de 2026",
   },
   body: (
     <>
@@ -121,6 +121,10 @@ const es: LegalContent = {
         <li>Rate limiting para prevenir ataques</li>
         <li>Tokens de dispositivo protegidos contra reasignación</li>
       </ul>
+      <p>
+        Para ayudarte, el equipo de soporte de Saru Apps puede ver tu cuenta del panel en modo de solo
+        lectura. Cada acceso queda registrado.
+      </p>
 
       <h2>6. Retención de Datos</h2>
       <p>
@@ -187,7 +191,7 @@ const pt: LegalContent = {
   },
   hero: {
     title: "Política de Privacidade",
-    meta: "Última atualização: 4 de julho de 2026",
+    meta: "Última atualização: 4 de dezembro de 2026",
   },
   body: (
     <>
@@ -291,6 +295,10 @@ const pt: LegalContent = {
         <li>Rate limiting para prevenir ataques</li>
         <li>Tokens de dispositivo protegidos contra reatribuição</li>
       </ul>
+      <p>
+        Para ajudar você, a equipe de suporte da Saru Apps pode ver sua conta do painel em modo somente
+        leitura. Cada acesso fica registrado.
+      </p>
 
       <h2>6. Retenção de Dados</h2>
       <p>
