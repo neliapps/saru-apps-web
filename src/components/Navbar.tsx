@@ -98,7 +98,7 @@ export function Navbar({ variant = "light" }: { variant?: "light" | "dark" } = {
       label: t.recursos,
       href: "#",
       dropdown: [
-        { label: t.guia, description: t.guiaDesc, href: localePath("/guia"), icon: BookOpen },
+        { label: t.guia, description: t.guiaDesc, href: localePath("/biblioteca-de-ayuda"), icon: BookOpen },
         { label: t.faq, description: t.faqDesc, href: localePath("/faq"), icon: HelpCircle },
         { label: t.blog, description: t.blogDesc, href: localePath("/blog"), icon: FileText },
       ],

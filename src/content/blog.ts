@@ -15,9 +15,9 @@ const es = {
   meanwhile: "Mientras tanto",
   links: [
     {
-      title: "Lee nuestra guía de la plataforma",
+      title: "Lee nuestra biblioteca de ayuda",
       description: "Todo lo que necesitas saber para crear, personalizar y publicar tu app.",
-      href: "/guia",
+      href: "/biblioteca-de-ayuda",
     },
     {
       title: "Consulta las preguntas frecuentes",
@@ -49,9 +49,9 @@ const pt: typeof es = {
   meanwhile: "Enquanto isso",
   links: [
     {
-      title: "Leia nosso guia da plataforma",
+      title: "Leia nossa biblioteca de ajuda",
       description: "Tudo o que você precisa saber para criar, personalizar e publicar seu app.",
-      href: "/guia",
+      href: "/biblioteca-de-ayuda",
     },
     {
       title: "Confira as perguntas frequentes",

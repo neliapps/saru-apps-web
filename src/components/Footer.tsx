@@ -25,7 +25,7 @@ export function Footer() {
       { label: t.partners, href: localePath("/partners") },
     ],
     [t.recursos]: [
-      { label: t.guia, href: localePath("/guia") },
+      { label: t.guia, href: localePath("/biblioteca-de-ayuda") },
       { label: t.faq, href: localePath("/faq") },
       { label: t.blog, href: localePath("/blog") },
     ],

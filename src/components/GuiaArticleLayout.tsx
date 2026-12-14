@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { guiaContent, guiaPath } from "@/content/guia";
+import { GUIA_PATH, guiaArticles, guiaContent, guiaPath } from "@/content/guia";
 import { localePath, type Locale } from "@/i18n/config";
 
 
@@ -40,46 +40,55 @@ export function GuiaArticleLayout({
   locale: Locale;
 }) {
   const t = guiaContent[locale];
-  const articles = t.articles;
+  const articles = guiaArticles(locale);
   const currentIndex = articles.findIndex((a) => a.slug === currentSlug);
+  // An article outside the list (a new help article not added yet) gets no Anterior/Siguiente
   const prev = currentIndex > 0 ? articles[currentIndex - 1] : null;
   const next =
-    currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
+    currentIndex >= 0 && currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
 
   return (
     <>
       <Navbar />
       <main className="bg-white pb-24 pt-[120px] text-ink md:pt-[136px]">
         <div className="mx-auto grid max-w-[1200px] gap-16 px-6 lg:grid-cols-[232px_minmax(0,1fr)]">
-          {/* Sidebar (desktop only) */}
+          {/* Sidebar (desktop only): taller than a laptop screen, so it scrolls on its own */}
           <aside className="hidden lg:block">
-            <nav aria-label={t.layout.sidebarLabel} className="sticky top-[112px]">
-              <ul className="border-l border-line-light">
-                {articles.map((a) => {
-                  const active = a.slug === currentSlug;
-                  return (
-                    <li key={a.slug}>
-                      <a
-                        href={localePath(locale, guiaPath(a.slug))}
-                        aria-current={active ? "page" : undefined}
-                        className={`-ml-px block border-l-2 py-1.5 pl-4 text-[15px] leading-[1.45] transition-colors duration-200 ${
-                          active
-                            ? "border-accent font-semibold"
-                            : "border-transparent hover:border-ink"
-                        }`}
-                      >
-                        {a.title}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
+            <nav
+              aria-label={t.layout.sidebarLabel}
+              className="sticky top-[112px] max-h-[calc(100vh-136px)] overflow-y-auto pb-6"
+            >
+              {t.categories.map((category) => (
+                <div key={category.title} className="mb-7 last:mb-0">
+                  <p className="mb-2 text-[13px] font-semibold leading-[1.4]">{category.title}</p>
+                  <ul className="border-l border-line-light">
+                    {category.articles.map((a) => {
+                      const active = a.slug === currentSlug;
+                      return (
+                        <li key={a.slug}>
+                          <a
+                            href={localePath(locale, guiaPath(a.slug))}
+                            aria-current={active ? "page" : undefined}
+                            className={`-ml-px block border-l-2 py-1.5 pl-4 text-[15px] leading-[1.45] transition-colors duration-200 ${
+                              active
+                                ? "border-accent font-semibold"
+                                : "border-transparent hover:border-ink"
+                            }`}
+                          >
+                            {a.title}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </nav>
           </aside>
 
           <div className="min-w-0 max-w-[720px]">
             <a
-              href={localePath(locale, "/guia")}
+              href={localePath(locale, GUIA_PATH)}
               className="group mb-10 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium"
             >
               <ArrowLeft

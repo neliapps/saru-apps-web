@@ -101,7 +101,7 @@ export function Integrations() {
     name: t.ai,
     description: t.aiDesc,
     features: [t.aiF1, t.aiF2, t.aiF3, t.aiF4],
-    link: { href: localePath("/ayuda/conexiones-con-ia"), label: t.aiCta },
+    link: { href: localePath("/biblioteca-de-ayuda/conexiones-con-ia"), label: t.aiCta },
   };
 
   return (

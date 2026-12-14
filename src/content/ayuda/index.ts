@@ -4,11 +4,12 @@ import { marked } from "marked";
 import type { Locale } from "@/i18n/config";
 
 /**
- * Help articles for merchants, published at /ayuda/<slug>: the dashboard links to them,
- * sometimes to a section (/ayuda/publicar-tu-app#firebase), so the ids in the Markdown stay.
- * Each one is src/content/ayuda/<slug>/index.md, written in the app repo (docs/ayuda) and
- * copied here; index.pt.md is its Portuguese version, with the same ids. Images go in
- * public/ayuda/<slug>/img and serve both languages.
+ * Help articles for merchants, published in the help library at /biblioteca-de-ayuda/<slug>: the
+ * dashboard links to them, sometimes to a section (/biblioteca-de-ayuda/credenciales#firebase), so
+ * the ids in the Markdown stay. Each one is src/content/ayuda/<slug>/index.md, written in the app
+ * repo (docs/ayuda) and copied here; index.pt.md is its Portuguese version, with the same ids.
+ * Images go in public/biblioteca-de-ayuda/<slug>/img and serve both languages. A new article also
+ * goes in the library's list (src/content/guia/index.ts), or it has no place in the index.
  */
 export interface HelpArticle {
   slug: string;
@@ -42,8 +43,8 @@ export function helpArticle(slug: string, locale: Locale = "es"): HelpArticle | 
     const colon = line.indexOf(":");
     if (colon > 0) meta[line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
   }
-  // Images sit next to the article: img/x.png → /ayuda/<slug>/img/x.png
-  const markdown = raw.slice(front?.[0].length ?? 0).replace(/\]\(img\//g, `](/ayuda/${slug}/img/`);
+  // Images sit next to the article: img/x.png → /biblioteca-de-ayuda/<slug>/img/x.png
+  const markdown = raw.slice(front?.[0].length ?? 0).replace(/\]\(img\//g, `](/biblioteca-de-ayuda/${slug}/img/`);
   const html = marked
     .parse(markdown, { async: false, gfm: true })
     // Wide tables scroll sideways on phones instead of squeezing their columns

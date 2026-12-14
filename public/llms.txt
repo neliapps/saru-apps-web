@@ -32,26 +32,29 @@ Planes, en dólares por mes (con facturación anual, 20 % de descuento):
 - [Integraciones](https://saruapps.com/integraciones): lo de Tiendanube que funciona en la app (catálogo, checkout, Pago Nube, Envío Nube, Marketing Nube, Punto de Venta), el programa de puntos, Claude y ChatGPT, y las integraciones que vienen.
 - [Precios](https://saruapps.com/precios): los planes, su comparación y los costos de Apple y Google.
 
-## Ayuda
+## Biblioteca de ayuda
 
-- [Cómo publicar tu app en App Store y Google Play](https://saruapps.com/ayuda/publicar-tu-app): las cuentas que crea el comerciante, los pasos, los tiempos y los costos.
-- [Cómo manejar tu app desde Claude o ChatGPT](https://saruapps.com/ayuda/conexiones-con-ia): cómo agregar el conector (`https://api.saruapps.com/mcp`), qué puede hacer la IA y qué no.
-
-## Guías
-
-- [Guía de la plataforma](https://saruapps.com/guia): todas las guías.
-- [Qué es Saru Apps](https://saruapps.com/guia/que-es): la plataforma, sus partes y cómo funciona.
-- [Planes y precios](https://saruapps.com/guia/planes): Starter, Growth, Scale y Enterprise.
-- [Registro y onboarding](https://saruapps.com/guia/registro): crear la cuenta y la configuración inicial.
-- [Conectar Tiendanube](https://saruapps.com/guia/tiendanube): vincular la tienda para sincronizar los productos.
-- [Configurar la app](https://saruapps.com/guia/configurar): nombre, logo, colores y funciones.
-- [Diseño](https://saruapps.com/guia/editor): las páginas de la app con bloques.
-- [Productos](https://saruapps.com/guia/productos): se sincronizan desde Tiendanube y se editan allí.
-- [Notificaciones push](https://saruapps.com/guia/notificaciones): mensajes a los clientes que tienen la app.
-- [Panel en Tiendanube](https://saruapps.com/guia/panel): Saru Apps dentro del administrador de Tiendanube.
-- [Analítica](https://saruapps.com/guia/analitica): ventas, pedidos, conversión, notificaciones, visitas y búsquedas.
-- [App nativa](https://saruapps.com/guia/app-nativa): pantallas, checkout y apariencia de la app.
-- [Seguridad y privacidad](https://saruapps.com/guia/seguridad): autenticación, protección de datos y pedidos de privacidad (LGPD).
+- [Biblioteca de ayuda](https://saruapps.com/biblioteca-de-ayuda): todas las guías y artículos, por categoría.
+- [Qué es Saru Apps](https://saruapps.com/biblioteca-de-ayuda/que-es): la plataforma, sus partes y cómo funciona.
+- [Planes y precios](https://saruapps.com/biblioteca-de-ayuda/planes): Starter, Growth, Scale y Enterprise.
+- [Registro y onboarding](https://saruapps.com/biblioteca-de-ayuda/registro): crear la cuenta y la configuración inicial.
+- [Conectar Tiendanube](https://saruapps.com/biblioteca-de-ayuda/tiendanube): vincular la tienda para sincronizar los productos.
+- [Configurar la app](https://saruapps.com/biblioteca-de-ayuda/configurar): nombre, logo, colores y funciones.
+- [Diseño](https://saruapps.com/biblioteca-de-ayuda/editor): las páginas de la app con bloques.
+- [Productos](https://saruapps.com/biblioteca-de-ayuda/productos): se sincronizan desde Tiendanube y se editan allí.
+- [Notificaciones push](https://saruapps.com/biblioteca-de-ayuda/notificaciones): mensajes a los clientes que tienen la app.
+- [Analítica](https://saruapps.com/biblioteca-de-ayuda/analitica): ventas, pedidos, conversión, notificaciones, visitas y búsquedas.
+- [App nativa](https://saruapps.com/biblioteca-de-ayuda/app-nativa): pantallas, checkout y apariencia de la app.
+- [Cómo publicar tu app en App Store y Google Play](https://saruapps.com/biblioteca-de-ayuda/publicar-tu-app): las cuentas que crea el comerciante, los pasos, los tiempos y los costos.
+- [Cómo conseguir el número D-U-N-S](https://saruapps.com/biblioteca-de-ayuda/numero-duns): el número que Apple y Google piden a las empresas.
+- [Cómo crear tu cuenta de Apple Developer](https://saruapps.com/biblioteca-de-ayuda/cuenta-de-apple): la cuenta con la que la app sale en la App Store.
+- [Cómo crear tu cuenta de Google Play](https://saruapps.com/biblioteca-de-ayuda/cuenta-de-google-play): la cuenta de Google Play y la prueba de 14 días de las cuentas personales.
+- [Cómo cargar tus credenciales en Saru Apps](https://saruapps.com/biblioteca-de-ayuda/credenciales): las claves de Apple, la invitación a Google Play y el proyecto de Firebase.
+- [Cómo completar la ficha de tu app](https://saruapps.com/biblioteca-de-ayuda/ficha-de-la-app): nombre, descripción, ícono e identificador en las tiendas.
+- [Cómo construir, probar y publicar tu app](https://saruapps.com/biblioteca-de-ayuda/construir-y-publicar): la versión de prueba, la revisión de Apple y Google, y después.
+- [Panel en Tiendanube](https://saruapps.com/biblioteca-de-ayuda/panel): Saru Apps dentro del administrador de Tiendanube.
+- [Cómo manejar tu app desde Claude o ChatGPT](https://saruapps.com/biblioteca-de-ayuda/conexiones-con-ia): cómo agregar el conector (`https://api.saruapps.com/mcp`), qué puede hacer la IA y qué no.
+- [Seguridad y privacidad](https://saruapps.com/biblioteca-de-ayuda/seguridad): autenticación, protección de datos y pedidos de privacidad (LGPD).
 
 ## Optional
 

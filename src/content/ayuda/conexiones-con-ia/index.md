@@ -1,7 +1,7 @@
 ---
 title: Cómo manejar tu app desde Claude o ChatGPT
 slug: conexiones-con-ia
-url: /ayuda/conexiones-con-ia
+url: /biblioteca-de-ayuda/conexiones-con-ia
 category: Integraciones
 summary: Conecta Saru Apps a Claude o a ChatGPT y maneja tu app conversando. Pregúntale cómo le va o pídele que programe una campaña o prepare una página en borrador. Cómo conectarla, qué puede hacer y qué no.
 updated: 2026-11-27

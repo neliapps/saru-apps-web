@@ -55,7 +55,7 @@ export const faqContent: GuiaArticleContent = {
           tardar más). Si tu cuenta de Google es personal, se suman 14 días de
           prueba cerrada con 12 personas. Saru Apps se encarga de todo el proceso
           técnico de compilación y publicación. Más detalles en{" "}
-          <a href="/ayuda/publicar-tu-app" className={linkClass}>
+          <a href="/biblioteca-de-ayuda/publicar-tu-app" className={linkClass}>
             Cómo publicar tu app
           </a>
           .
@@ -84,7 +84,7 @@ export const faqContent: GuiaArticleContent = {
           exige una prueba cerrada de 14 días con 12 personas antes de publicar.
           Nosotros nos encargamos de compilar y subir la app a tus cuentas. Te lo
           explicamos paso a paso en{" "}
-          <a href="/ayuda/publicar-tu-app" className={linkClass}>
+          <a href="/biblioteca-de-ayuda/publicar-tu-app" className={linkClass}>
             Cómo publicar tu app
           </a>
           .
@@ -189,7 +189,7 @@ export const faqContent: GuiaArticleContent = {
           costuma demorar mais). Se a sua conta do Google for pessoal, somam-se 14
           dias de teste fechado com 12 pessoas. A Saru Apps cuida de todo o
           processo técnico de compilação e publicação. Mais detalhes em{" "}
-          <a href="/pt/ayuda/publicar-tu-app" className={linkClass}>
+          <a href="/pt/biblioteca-de-ayuda/publicar-tu-app" className={linkClass}>
             Como publicar seu app
           </a>
           .
@@ -218,7 +218,7 @@ export const faqContent: GuiaArticleContent = {
           Google exige um teste fechado de 14 dias com 12 pessoas antes de
           publicar. Nós cuidamos de compilar e enviar o app para as suas contas. O
           passo a passo está em{" "}
-          <a href="/pt/ayuda/publicar-tu-app" className={linkClass}>
+          <a href="/pt/biblioteca-de-ayuda/publicar-tu-app" className={linkClass}>
             Como publicar seu app
           </a>
           .
