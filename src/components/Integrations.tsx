@@ -49,7 +49,11 @@ function Connection() {
   );
 }
 
-type Integration = { name: string; description: string; features: string[]; link?: { href: string; label: string } };
+// fill: the image is a whole icon, with its own background, and fills its tile
+type Logo = { src: string; fill?: boolean };
+type Integration = { name: string; description: string; features: string[]; logos: Logo[]; link?: { href: string; label: string } };
+
+const TIENDANUBE_LOGO: Logo = { src: "/brand/tiendanube-isotipo.webp", fill: true };
 
 function Card({ item, wide = false, delay = 0 }: { item: Integration; wide?: boolean; delay?: number }) {
   return (
@@ -64,6 +68,16 @@ function Card({ item, wide = false, delay = 0 }: { item: Integration; wide?: boo
       }`}
     >
       <div>
+        <div className="mb-6 flex gap-2" aria-hidden="true">
+          {item.logos.map(({ src, fill }) => (
+            <span
+              key={src}
+              className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-[16px] ${fill ? "" : "border border-card-light-border bg-white p-3"}`}
+            >
+              <img loading="lazy" decoding="async" src={src} alt="" className={`h-full w-full ${fill ? "object-cover" : "object-contain"}`} />
+            </span>
+          ))}
+        </div>
         <h3 className={`font-display font-bold leading-[1.05] tracking-[-0.035em] ${wide ? "text-[clamp(28px,3vw,42px)]" : "text-[26px]"}`}>
           {item.name}
         </h3>
@@ -91,16 +105,18 @@ export function Integrations() {
   const { dict, localePath } = useDictionary();
   const t = dict.integrations;
 
+  // Pago Nube and Envío Nube are Tiendanube's own and have no logo of their own: they carry Tiendanube's
   const [main, ...rest]: Integration[] = [
-    { name: t.tiendanube, description: t.tiendanubeDesc, features: [t.tiendanubeF1, t.tiendanubeF2, t.tiendanubeF3, t.tiendanubeF4] },
-    { name: t.pagonube, description: t.pagonubeDesc, features: [t.pagonubeF1, t.pagonubeF2, t.pagonubeF3, t.pagonubeF4] },
-    { name: t.envionube, description: t.envionubeDesc, features: [t.envionubeF1, t.envionubeF2, t.envionubeF3, t.envionubeF4] },
+    { name: t.tiendanube, description: t.tiendanubeDesc, features: [t.tiendanubeF1, t.tiendanubeF2, t.tiendanubeF3, t.tiendanubeF4], logos: [TIENDANUBE_LOGO] },
+    { name: t.pagonube, description: t.pagonubeDesc, features: [t.pagonubeF1, t.pagonubeF2, t.pagonubeF3, t.pagonubeF4], logos: [TIENDANUBE_LOGO] },
+    { name: t.envionube, description: t.envionubeDesc, features: [t.envionubeF1, t.envionubeF2, t.envionubeF3, t.envionubeF4], logos: [TIENDANUBE_LOGO] },
   ];
   // The merchant runs the app from a chat with their AI (Saru's MCP connector)
   const ai: Integration = {
     name: t.ai,
     description: t.aiDesc,
     features: [t.aiF1, t.aiF2, t.aiF3, t.aiF4],
+    logos: [{ src: "/brand/claude.webp" }, { src: "/brand/chatgpt.webp" }],
     link: { href: localePath("/biblioteca-de-ayuda/conexiones-con-ia"), label: t.aiCta },
   };
 
