@@ -68,8 +68,27 @@ export function IntegrationCard({ item, labels, href }: { item: Integration; lab
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-card-light-border bg-white">
-          <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+        <span
+          className={`flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[14px] ${
+            item.fillTile ? "" : `border px-2.5 ${item.darkTile ? "border-ink bg-ink" : "border-card-light-border bg-white"}`
+          }`}
+        >
+          {item.logos?.length ? (
+            item.logos.map((src) => (
+              // The name is in the title: the logo is decorative
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={src}
+                src={src}
+                alt=""
+                className={item.fillTile ? "h-11 w-11 object-cover" : "h-6 w-6 object-contain"}
+                loading="lazy"
+                decoding="async"
+              />
+            ))
+          ) : (
+            <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          )}
         </span>
         <span
           className={`rounded-full px-3 py-1 text-[12px] font-semibold ${

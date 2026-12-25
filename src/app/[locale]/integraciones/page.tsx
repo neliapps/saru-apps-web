@@ -52,7 +52,14 @@ export default async function Integraciones({ params }: Props) {
                 className="mt-16 grid scroll-mt-[120px] gap-8 border-t border-line-light pt-12 md:mt-20 lg:grid-cols-12"
               >
                 <div className="lg:col-span-4">
-                  <h2 id={`${c.id}-title`} className="font-display text-[clamp(28px,3vw,40px)] font-bold leading-[1.05] tracking-[-0.035em]">
+                  <h2
+                    id={`${c.id}-title`}
+                    className="flex items-center gap-3 font-display text-[clamp(28px,3vw,40px)] font-bold leading-[1.05] tracking-[-0.035em]"
+                  >
+                    {c.logo && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.logo} alt="" className="h-9 w-9 shrink-0 rounded-[10px]" />
+                    )}
                     {c.name}
                   </h2>
                   <p className="mt-3 max-w-sm text-[16px] leading-[1.6]">{c.intro}</p>

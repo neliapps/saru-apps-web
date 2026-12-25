@@ -38,12 +38,20 @@ export interface Integration {
   plan?: "all" | "growth" | "scale";
   /** A page that explains it, as a Spanish path */
   href?: string;
+  /** Official logos (one, or two side by side), shown instead of the icon: files in public/brand */
+  logos?: string[];
+  /** The logo is white and goes on a dark tile */
+  darkTile?: boolean;
+  /** The logo is a whole icon, with its own background, and fills the tile (Tiendanube's) */
+  fillTile?: boolean;
 }
 
 export interface IntegrationCategory {
   id: string;
   name: string;
   intro: string;
+  /** A logo next to the category's title (Tiendanube's, for its own features) */
+  logo?: string;
   items: Integration[];
 }
 
@@ -72,6 +80,7 @@ const es = {
     {
       id: "tienda",
       name: "Tu tienda",
+      logo: "/brand/tiendanube-isotipo.webp",
       intro: "Tu Tiendanube es la fuente de todo: lo que cambias allí aparece en la app.",
       items: [
         {
@@ -138,6 +147,8 @@ const es = {
           icon: "card",
           status: "available",
           plan: "all",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
         {
           name: "Todos tus medios de pago",
@@ -159,6 +170,8 @@ const es = {
           icon: "truck",
           status: "available",
           plan: "all",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
         {
           name: "Retiro en el local",
@@ -187,6 +200,8 @@ const es = {
           icon: "store",
           status: "available",
           plan: "growth",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
       ],
     },
@@ -201,12 +216,14 @@ const es = {
           icon: "mail",
           status: "available",
           plan: "all",
+          logos: ["/brand/marketing-nube.svg"],
         },
         {
           name: "Meta y Google Ads",
           description: "Las ventas que tus anuncios de Instagram, Facebook y Google traen a tu app, medidas en cada plataforma.",
           icon: "megaphone",
           status: "soon",
+          logos: ["/brand/meta.svg", "/brand/google-ads.svg"],
         },
       ],
     },
@@ -222,12 +239,15 @@ const es = {
           status: "available",
           plan: "growth",
           href: "/producto/programa-de-puntos",
+          logos: ["/brand/isotipo-white.png"],
+          darkTile: true,
         },
         {
           name: "Omniwallet",
           description: "Programas de fidelización con tarjetas en el wallet del celular, conectados con tu app.",
           icon: "wallet-cards",
           status: "soon",
+          logos: ["/brand/omniwallet.webp"],
         },
       ],
     },
@@ -241,6 +261,8 @@ const es = {
           description: "Tus productos por suscripción, para que tus clientes se suscriban también desde la app.",
           icon: "repeat",
           status: "soon",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
       ],
     },
@@ -269,6 +291,7 @@ const es = {
           status: "available",
           plan: "all",
           href: "/ayuda/conexiones-con-ia",
+          logos: ["/brand/claude.webp"],
         },
         {
           name: "ChatGPT",
@@ -277,6 +300,7 @@ const es = {
           status: "available",
           plan: "all",
           href: "/ayuda/conexiones-con-ia#chatgpt",
+          logos: ["/brand/chatgpt.webp"],
         },
       ],
     },
@@ -316,6 +340,7 @@ const pt: typeof es = {
     {
       id: "tienda",
       name: "Sua loja",
+      logo: "/brand/tiendanube-isotipo.webp",
       intro: "Sua Nuvemshop é a fonte de tudo: o que você muda lá aparece no app.",
       items: [
         {
@@ -382,6 +407,8 @@ const pt: typeof es = {
           icon: "card",
           status: "available",
           plan: "all",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
         {
           name: "Todos os seus meios de pagamento",
@@ -403,6 +430,8 @@ const pt: typeof es = {
           icon: "truck",
           status: "available",
           plan: "all",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
         {
           name: "Retirada na loja",
@@ -431,6 +460,8 @@ const pt: typeof es = {
           icon: "store",
           status: "available",
           plan: "growth",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
       ],
     },
@@ -445,12 +476,14 @@ const pt: typeof es = {
           icon: "mail",
           status: "available",
           plan: "all",
+          logos: ["/brand/marketing-nube.svg"],
         },
         {
           name: "Meta e Google Ads",
           description: "As vendas que seus anúncios no Instagram, no Facebook e no Google trazem para o app, medidas em cada plataforma.",
           icon: "megaphone",
           status: "soon",
+          logos: ["/brand/meta.svg", "/brand/google-ads.svg"],
         },
       ],
     },
@@ -466,12 +499,15 @@ const pt: typeof es = {
           status: "available",
           plan: "growth",
           href: "/producto/programa-de-puntos",
+          logos: ["/brand/isotipo-white.png"],
+          darkTile: true,
         },
         {
           name: "Omniwallet",
           description: "Programas de fidelidade com cartões na carteira do celular, conectados ao seu app.",
           icon: "wallet-cards",
           status: "soon",
+          logos: ["/brand/omniwallet.webp"],
         },
       ],
     },
@@ -485,6 +521,8 @@ const pt: typeof es = {
           description: "Seus produtos por assinatura, para que seus clientes assinem também pelo app.",
           icon: "repeat",
           status: "soon",
+          logos: ["/brand/tiendanube-isotipo.webp"],
+          fillTile: true,
         },
       ],
     },
@@ -513,6 +551,7 @@ const pt: typeof es = {
           status: "available",
           plan: "all",
           href: "/ayuda/conexiones-con-ia",
+          logos: ["/brand/claude.webp"],
         },
         {
           name: "ChatGPT",
@@ -521,6 +560,7 @@ const pt: typeof es = {
           status: "available",
           plan: "all",
           href: "/ayuda/conexiones-con-ia#chatgpt",
+          logos: ["/brand/chatgpt.webp"],
         },
       ],
     },
