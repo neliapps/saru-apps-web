@@ -4,6 +4,7 @@ import { FeaturesPreview } from "@/components/FeaturesPreview";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Integrations } from "@/components/Integrations";
 import { CTA } from "@/components/CTA";
+import { RoiCalculator } from "@/components/site/roi-calculator";
 import { Footer } from "@/components/Footer";
 import { homeJsonLd } from "@/content/home-jsonld";
 import { toLocale } from "@/i18n/config";
@@ -30,6 +31,7 @@ export default async function Home({ params }: Props) {
       <FeaturesPreview />
       <HowItWorks />
       <Integrations />
+      <RoiCalculator asSection />
       <CTA />
       </main>
       <Footer />

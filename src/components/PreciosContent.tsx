@@ -7,6 +7,7 @@ import { AnimatedSection } from "./AnimatedSection";
 import { Label, TiendanubeBadge, ease } from "./home/primitives";
 import { SectionHead } from "./site/blocks";
 import { CtaBand } from "./site/precios-shared";
+import { RoiCalculator } from "./site/roi-calculator";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 import { signupUrl } from "@/i18n/signup";
 import { preciosContent } from "@/content/precios";
@@ -261,6 +262,11 @@ export function PreciosContent() {
               </div>
             </div>
           </AnimatedSection>
+
+          {/* ─── ROI calculator ─── */}
+          <div className="mt-20 border-t border-line-light pt-16 md:mt-24 md:pt-20">
+            <RoiCalculator />
+          </div>
         </div>
       </section>
 
