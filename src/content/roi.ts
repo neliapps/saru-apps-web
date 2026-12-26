@@ -17,6 +17,9 @@ export const PLANS: { key: PlanKey; name: string; price: number; upToOrders: num
 /** The merchant's own Apple (US$99 a year) and Google Play (US$25 once) accounts, per month over the first year */
 export const STORE_FEES_PER_MONTH = (99 + 25) / 12;
 
+/** An ROI worth recommending a plan for: the app returns at least twice its cost */
+export const GOOD_ROI = 1;
+
 /** Defaults the visitor can change under "Cómo lo calculamos"; the sources are in the texts below */
 export const ASSUMPTIONS = { mobileShare: 0.78, adoption: 0.1, multiplier: 2 };
 
@@ -37,12 +40,18 @@ export type RoiInputs = {
  */
 export function estimateRoi(i: RoiInputs) {
   const orders = i.ticket > 0 ? i.sales / i.ticket : 0;
-  const recommended = PLANS.find((p) => orders <= p.upToOrders) ?? PLANS[PLANS.length - 1];
-  const plan = PLANS.find((p) => p.key === i.plan) ?? recommended;
   const uplift = i.mobileShare * i.adoption * Math.max(i.multiplier - 1, 0);
   const extraSales = i.sales * uplift;
   const grossProfit = extraSales * i.margin;
-  const cost = plan.price + STORE_FEES_PER_MONTH;
+  const costOf = (p: (typeof PLANS)[number]) => p.price + STORE_FEES_PER_MONTH;
+  // The most complete plan that still has a good ROI (the user's rule, Dec 26, 2026), never one smaller than the
+  // store's volume needs; when none has a good ROI, the one its volume needs
+  const fits = PLANS.findIndex((p) => orders <= p.upToOrders);
+  const needed = fits === -1 ? PLANS.length - 1 : fits;
+  const recommended =
+    PLANS.slice(needed).reverse().find((p) => (grossProfit - costOf(p)) / costOf(p) >= GOOD_ROI) ?? PLANS[needed];
+  const plan = PLANS.find((p) => p.key === i.plan) ?? recommended;
+  const cost = costOf(plan);
   const net = grossProfit - cost;
   return {
     orders,
@@ -113,6 +122,7 @@ const es = {
     },
     times: (n: string) => `${n} veces`,
     fees: "Apple cobra US$99 por año y Google US$25 una sola vez: unos US$10 por mes el primer año.",
+    recommendation: "Te recomendamos el plan más completo con el que la app te devuelve al menos el doble de lo que cuesta. Puedes elegir otro.",
   },
   percent: (n: string) => `${n} %`,
 };
@@ -167,6 +177,7 @@ const pt: typeof es = {
     },
     times: (n: string) => `${n} vezes`,
     fees: "A Apple cobra US$99 por ano e o Google US$25 uma única vez: cerca de US$10 por mês no primeiro ano.",
+    recommendation: "Recomendamos o plano mais completo com o qual o app devolve pelo menos o dobro do que custa. Você pode escolher outro.",
   },
   percent: (n: string) => `${n}%`,
 };

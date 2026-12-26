@@ -290,7 +290,9 @@ export function RoiCalculator({ asSection = false }: { asSection?: boolean }) {
             slider={{ min: 1, max: 4, step: 0.1, value: multiplier, onSlide: setMultiplier }}
           />
         </div>
-        <p className="mt-8 max-w-3xl text-[15px] leading-[1.6]">{t.how.fees}</p>
+        <p className="mt-8 max-w-3xl text-[15px] leading-[1.6]">
+          {t.how.fees} {t.how.recommendation}
+        </p>
       </details>
     </div>
   );
