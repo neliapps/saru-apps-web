@@ -4,14 +4,27 @@ import type { Locale } from "@/i18n/config";
 
 export type PlanKey = "starter" | "growth" | "scale";
 
+type Plan = {
+  key: PlanKey;
+  name: string;
+  price: number;
+  upToOrders: number;
+  /** Campaign notifications a month */
+  notifications: number;
+  /** Recommended products in the cart, free shipping bar and the second abandoned cart reminder */
+  growthFeatures: boolean;
+  /** Campaigns segmented by purchases, cart, favorites and activity */
+  segmented: boolean;
+};
+
 /**
- * Monthly prices as on the pricing page. The order ranges follow each plan's campaign notification limit
- * (1.500 / 10.000 / 40.000) with the assumptions behind those limits: Starter fits stores up to ~500 orders a month.
+ * Monthly prices as on the pricing page. The order ranges follow each plan's campaign notification limit with the
+ * assumptions behind those limits: Starter fits stores up to ~500 orders a month.
  */
-export const PLANS: { key: PlanKey; name: string; price: number; upToOrders: number }[] = [
-  { key: "starter", name: "Starter", price: 49, upToOrders: 500 },
-  { key: "growth", name: "Growth", price: 149, upToOrders: 3300 },
-  { key: "scale", name: "Scale", price: 349, upToOrders: 13000 },
+export const PLANS: Plan[] = [
+  { key: "starter", name: "Starter", price: 49, upToOrders: 500, notifications: 1500, growthFeatures: false, segmented: false },
+  { key: "growth", name: "Growth", price: 149, upToOrders: 3300, notifications: 10000, growthFeatures: true, segmented: false },
+  { key: "scale", name: "Scale", price: 349, upToOrders: 13000, notifications: 40000, growthFeatures: true, segmented: true },
 ];
 
 /** The merchant's own Apple (US$99 a year) and Google Play (US$25 once) accounts, per month over the first year */
@@ -22,6 +35,32 @@ export const GOOD_ROI = 1;
 
 /** Defaults the visitor can change under "Cómo lo calculamos"; the sources are in the texts below */
 export const ASSUMPTIONS = { mobileShare: 0.78, adoption: 0.1, multiplier: 2 };
+
+/** Campaigns, with the numbers behind the plan limits ("1.500 alcanza para 5 campañas a 300 clientes") */
+const CAMPAIGNS = {
+  /** A year of buyers who installed the app… */
+  monthsOfBuyers: 12,
+  /** …with notifications on */
+  optIn: 0.6,
+  perMonth: 5,
+  ordersPerNotification: 0.002,
+};
+
+/** What the features of Growth and Scale add, from public studies, below what they publish */
+const FEATURES = {
+  /** Of app sales. Salesforce: +10.3 % ticket in visits with a recommendation click; half */
+  recommendations: 0.05,
+  /** Of app sales. Harvard (Ngwe): +9.4 % spent to reach free shipping, 6.4 % fewer purchases: +2.4 % */
+  freeShippingBar: 0.02,
+  /** Carts left per order placed (Baymard: 70 % of carts are abandoned) */
+  abandonedPerOrder: 0.7 / 0.3,
+  /** Of abandoned carts, recovered by the first reminder (Klaviyo 2024: 3.33 % placed order rate) */
+  firstReminder: 0.0333,
+  /** On top of what the first recovers (Omnisend: three messages bring 69 % more orders than one) */
+  secondReminder: 0.4,
+  /** Segmented campaigns convert this many times a broadcast (Localytics measured 5×, Airship 3×) */
+  segmentation: 2,
+};
 
 export type RoiInputs = {
   sales: number;
@@ -36,23 +75,45 @@ export type RoiInputs = {
 
 /**
  * Extra sales = online sales × share sold on phones × phone customers who use the app × what they buy on top in the
- * app. The profit is that times the margin, minus the plan and the store accounts.
+ * app, plus what each plan's features sell: campaigns up to its limit, and in Growth and Scale recommended products,
+ * the free shipping bar and the second cart reminder, and in Scale segmented campaigns. The breakdown stays here: the
+ * page shows the total (the user's call, Dec 26, 2026). The profit is that times the margin, minus the plan and the
+ * store accounts.
  */
 export function estimateRoi(i: RoiInputs) {
+  const appShare = i.mobileShare * i.adoption;
+  const extraSalesFor = (p: Plan, sales: number) => {
+    const orders = i.ticket > 0 ? sales / i.ticket : 0;
+    const appSales = sales * appShare * i.multiplier;
+    const reachable = orders * appShare * CAMPAIGNS.monthsOfBuyers * CAMPAIGNS.optIn;
+    const campaignOrders =
+      Math.min(reachable * CAMPAIGNS.perMonth, p.notifications) *
+      CAMPAIGNS.ordersPerNotification *
+      (p.segmented ? FEATURES.segmentation : 1);
+    let extra = sales * appShare * Math.max(i.multiplier - 1, 0) + campaignOrders * i.ticket;
+    if (p.growthFeatures) {
+      const recoveredOrders = (i.ticket > 0 ? appSales / i.ticket : 0) * FEATURES.abandonedPerOrder * FEATURES.firstReminder * FEATURES.secondReminder;
+      extra += appSales * (FEATURES.recommendations + FEATURES.freeShippingBar) + recoveredOrders * i.ticket;
+    }
+    return extra;
+  };
+  const costOf = (p: Plan) => p.price + STORE_FEES_PER_MONTH;
+  const roiOf = (p: Plan) => (extraSalesFor(p, i.sales) * i.margin - costOf(p)) / costOf(p);
+
   const orders = i.ticket > 0 ? i.sales / i.ticket : 0;
-  const uplift = i.mobileShare * i.adoption * Math.max(i.multiplier - 1, 0);
-  const extraSales = i.sales * uplift;
-  const grossProfit = extraSales * i.margin;
-  const costOf = (p: (typeof PLANS)[number]) => p.price + STORE_FEES_PER_MONTH;
   // The most complete plan that still has a good ROI (the user's rule, Dec 26, 2026), never one smaller than the
   // store's volume needs; when none has a good ROI, the one its volume needs
   const fits = PLANS.findIndex((p) => orders <= p.upToOrders);
   const needed = fits === -1 ? PLANS.length - 1 : fits;
-  const recommended =
-    PLANS.slice(needed).reverse().find((p) => (grossProfit - costOf(p)) / costOf(p) >= GOOD_ROI) ?? PLANS[needed];
+  const recommended = PLANS.slice(needed).reverse().find((p) => roiOf(p) >= GOOD_ROI) ?? PLANS[needed];
   const plan = PLANS.find((p) => p.key === i.plan) ?? recommended;
+
+  const extraSales = extraSalesFor(plan, i.sales);
+  const grossProfit = extraSales * i.margin;
   const cost = costOf(plan);
   const net = grossProfit - cost;
+  // Below the notification limit every part grows with the sales, so a dollar of sales tells the break-even
+  const perDollar = extraSalesFor(plan, 1) * i.margin;
   return {
     orders,
     recommended,
@@ -65,7 +126,7 @@ export function estimateRoi(i: RoiInputs) {
     /** Days of the app's extra profit that pay a month of it; only when it pays for itself */
     paybackDays: net > 0 ? Math.max(1, Math.ceil((cost / grossProfit) * 30)) : null,
     /** The online sales from which the app pays for itself */
-    breakEvenSales: uplift * i.margin > 0 ? cost / (uplift * i.margin) : null,
+    breakEvenSales: perDollar > 0 ? cost / perDollar : null,
     beyondScale: orders > PLANS[PLANS.length - 1].upToOrders,
   };
 }
@@ -103,7 +164,7 @@ const es = {
   how: {
     title: "Cómo lo calculamos",
     formula:
-      "Ventas extra = ventas online × parte que se vende desde el celular × clientes del celular que usan la app × lo que compran de más en la app. La ganancia es ese monto por tu margen, menos el plan y las cuentas de Apple y Google.",
+      "Ventas extra = ventas online × parte que se vende desde el celular × clientes del celular que usan la app × lo que compran de más en la app. Cada plan suma además lo que venden sus funciones: las campañas de notificaciones hasta su límite; en Growth y Scale, los productos recomendados, la barra de envío gratis y el segundo recordatorio de carrito; y en Scale, las notificaciones segmentadas. Para esas funciones usamos estudios públicos (Salesforce, Harvard, Omnisend, Klaviyo y Localytics), con valores más bajos que los que publican. La ganancia es el total por tu margen, menos el plan y las cuentas de Apple y Google.",
     source: "Ver la fuente",
     mobile: {
       label: "Ventas desde el celular",
@@ -158,7 +219,7 @@ const pt: typeof es = {
   how: {
     title: "Como calculamos",
     formula:
-      "Vendas extras = vendas online × parte vendida pelo celular × clientes do celular que usam o app × quanto compram a mais no app. O lucro é esse valor vezes a sua margem, menos o plano e as contas da Apple e do Google.",
+      "Vendas extras = vendas online × parte vendida pelo celular × clientes do celular que usam o app × quanto compram a mais no app. Cada plano soma também o que as suas funções vendem: as campanhas de notificações até o seu limite; no Growth e no Scale, os produtos recomendados, a barra de frete grátis e o segundo lembrete de carrinho; e no Scale, as notificações segmentadas. Para essas funções usamos estudos públicos (Salesforce, Harvard, Omnisend, Klaviyo e Localytics), com valores mais baixos que os publicados. O lucro é o total vezes a sua margem, menos o plano e as contas da Apple e do Google.",
     source: "Ver a fonte",
     mobile: {
       label: "Vendas pelo celular",
